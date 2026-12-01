@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .sbox{display:none;flex:1;padding:0 8px 0 14px}
 .sbox input{width:100%;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0}
 #nav.q .tabs{display:none!important}#nav.q .sbox{display:flex;align-items:center;min-height:56px;background:var(--milk);position:relative;z-index:2}#nav.q{background:var(--milk)}
-.th.nt{background:linear-gradient(145deg,#f8f2e5,#e8dfcb);display:grid;place-items:center}.th.nt i{display:grid;place-items:center;width:100%;height:100%;background:none!important;mask:none!important;-webkit-mask:none!important}.th.nt .drink-icon{font-style:normal;font-size:30px;line-height:1}.th.nt .drink-icon svg{width:34px;height:34px;stroke:#17776d;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.th.nt{background:linear-gradient(145deg,#20b99a,#006b70);display:grid;place-items:center}.th.nt i{display:grid;place-items:center;width:100%;height:100%;background:none!important;mask:none!important;-webkit-mask:none!important}.th.nt .drink-icon{font-style:normal;font-family:inherit;font-size:18px;font-weight:700;letter-spacing:.08em;line-height:1;color:#fff;text-align:center}.th.nt .drink-icon svg{display:none}
 /* menu */
 section{padding:28px 16px 4px}
 h2{font-size:22px;font-weight:600;color:var(--teal);margin-bottom:14px}
@@ -114,7 +114,7 @@ footer{position:relative;overflow:hidden}footer p,footer .logo{position:relative
 .stories.in{opacity:1;transform:none}
 .or{grid-template-columns:56px 1fr;gap:4px 12px;align-items:start;padding:12px 0}
 .or .th{grid-row:1/3;width:56px;height:56px;border-radius:12px;background:center/cover;overflow:hidden}
-.or .th.nt{background:linear-gradient(180deg,#5abf86,#19656d);display:grid;place-items:center}.or .th.nt i{display:block;width:60%;aspect-ratio:2454/755;background:var(--milk);-webkit-mask:url(images/logo.png) center/contain no-repeat;mask:url(images/logo.png) center/contain no-repeat}
+.or .th.nt{background:linear-gradient(145deg,#20b99a,#006b70);display:grid;place-items:center}.or .th.nt i{display:grid;width:100%;height:100%;aspect-ratio:auto;background:none!important;-webkit-mask:none!important;mask:none!important;place-items:center}.or .th.nt .drink-icon{display:grid;width:100%;height:100%;place-items:center;color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;text-align:center}
 .or .nm{grid-column:2;font-size:13.5px;font-weight:600;line-height:1.25}
 .or .rw{grid-column:2;display:flex;justify-content:space-between;align-items:center}
 .or .lp{font-size:14px;min-width:0}
@@ -314,24 +314,7 @@ function barFullName(d){var p={"Бабл-ти":"Бабл-ти","Лимонады
 function oname(o){var d=dishes[o.id],v=ov(o);return words(d.bar?barFullName(d):d.name)+(d.variants.length>1&&v.label?" · "+v.label:"")}
 var DES=(M.categories.filter(function(c){return c.name==="Десерты"})[0]||{}).id,PEL=(M.categories.filter(function(c){return c.name==="Пельмени"})[0]||{}).id,SAU="Соусы к пельменям";
 function goSau(){var h=[].filter.call(document.querySelectorAll("h3"),function(x){return x.textContent===SAU})[0];if(h)window.scrollTo({top:h.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-8,behavior:"smooth"})}
-function barIcon(d){var c=d.barCategory||"",p={
-"Вино":"<path d='M7 3h10l-.8 7a4.2 4.2 0 0 1-8.4 0L7 3z'/><path d='M12 14v7M8.5 21h7'/>",
-"Коктейли":"<path d='M3 4h18l-7.5 9v5h-3v-5L3 4z'/><path d='M10 21h4'/>",
-"Коктейли Б/А":"<path d='M3 4h18l-7.5 9v5h-3v-5L3 4z'/><path d='M10 21h4'/>",
-"Кофе":"<path d='M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z'/><path d='M17 10h2a2 2 0 0 1 0 4h-2M7 3v2M11 3v2M15 3v2'/>",
-"Кофе холодный":"<path d='M6 3h12l-1 18H7L6 3z'/><path d='M8 9h8M10 13l2 2 2-2'/>",
-"Кофе и матча":"<path d='M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z'/><path d='M17 10h2a2 2 0 0 1 0 4h-2'/>",
-"Листовой чай":"<path d='M12 21V8M12 13C5 13 4 8 4 5c5 0 8 2 8 8M12 11c0-5 3-8 8-8 0 5-2 8-8 8'/>",
-"Не чайный чай":"<path d='M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z'/><path d='M17 10h2a2 2 0 0 1 0 4h-2'/>",
-"Бабл-ти":"<path d='M6 3h12l-1 18H7L6 3z'/><circle cx='9' cy='16' r='1'/><circle cx='12' cy='18' r='1'/><circle cx='15' cy='15' r='1'/><path d='M13 3l3-2'/>",
-"Пиво / Сидр":"<path d='M5 5h12v15H5z'/><path d='M17 9h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M5 8h12'/>",
-"Соджу бар":"<path d='M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3z'/><path d='M8 13h8'/>",
-"Саке / Сетю":"<path d='M6 4h12v16H6z'/><path d='M6 8h12M9 4V2h6v2'/>",
-"Настойки":"<path d='M9 2h6v4l2 3v11H7V9l2-3V2z'/><path d='M7 13h10'/>",
-"Матча спешл":"<path d='M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z'/><path d='M17 11h2a2 2 0 0 1 0 4h-2M8 5c1-2 3-2 4-1'/>",
-"Лимонады":"<path d='M6 3h12l-1 18H7L6 3z'/><path d='M8 10h8M10 14h.01M14 16h.01M13 3l3-2'/>",
-"Фреши":"<path d='M12 21V9M12 12C5 12 4 7 4 4c5 0 8 2 8 8M12 10c0-5 3-8 8-8 0 5-2 8-8 8'/>"
-};return "<svg viewBox='0 0 24 24' aria-hidden='true'>"+(p[c]||p["Лимонады"])+"</svg>"}
+function barIcon(d){return "БАР"}
 function thumb(o){var d=dishes[o.id],v=ov(o),im=v.img||d.img;if(im)return '<div class="th" style="background-image:url(images/'+im+'.webp)"></div>';if(d.bar)return '<div class="th nt"><i class="drink-icon">'+barIcon(d)+'</i></div>';return '<div class="th nt"><i></i></div>'}
 function goDes(){var e=document.getElementById(DES);if(e)window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-nav.offsetHeight+1,behavior:"smooth"})}
 function plainOrderName(o){var d=dishes[o.id],v=ov(o);var name=String(d.bar?barFullName(d):d.name||"").replace(/<[^>]*>/g,"").replace(/&nbsp;/gi," ").replace(/\\u00a0/g," ");return name+(d.variants.length>1&&v.label?" · "+String(v.label).replace(/<[^>]*>/g,""):"")}
