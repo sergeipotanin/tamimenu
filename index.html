@@ -48,7 +48,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 .sbox{display:none;flex:1;padding:0 8px 0 14px}
 .sbox input{width:100%;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0}
-.nav.q .tabs{display:none}.nav.q .sbox{display:block}
+#nav.q .tabs{display:none!important}#nav.q .sbox{display:flex;align-items:center;min-height:56px;background:var(--milk);position:relative;z-index:2}#nav.q{background:var(--milk)}
+.th.nt{background:linear-gradient(145deg,#f8f2e5,#e8dfcb);display:grid;place-items:center}.th.nt i{display:grid;place-items:center;width:100%;height:100%;background:none!important;mask:none!important;-webkit-mask:none!important}.th.nt .drink-icon{font-style:normal;font-size:30px;line-height:1}.th.nt .drink-icon svg{width:34px;height:34px;stroke:#17776d;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* menu */
 section{padding:28px 16px 4px}
 h2{font-size:22px;font-weight:600;color:var(--teal);margin-bottom:14px}
@@ -263,8 +264,9 @@ var q=$("#q");
 $("#sbtn").addEventListener("click",function(){var on=nav.classList.toggle("q");if(on)q.focus();else{q.value="";filter("")}});
 q.addEventListener("input",function(){filter(q.value.trim().toLowerCase())});
 function filter(v){var any=false;
-  secs.forEach(function(s){var n=0;s.el.querySelectorAll(".card").forEach(function(c){var ok=!v||c.dataset.s.indexOf(v)>-1;c.style.display=ok?"":"none";if(ok)n++});
-    s.el.querySelectorAll(".grid").forEach(function(g){var k=[].some.call(g.children,function(c){return c.style.display!=="none"});g.style.display=k?"":"none";var h=g.previousElementSibling;if(h&&h.tagName==="H3")h.style.display=k?"":"none"});s.el.style.display=n?"":"none";s.btn.style.display=n?"":"none";if(n)any=true});
+  if(barActive){barRoot.querySelectorAll(".bar-section").forEach(function(sec){var n=0;sec.querySelectorAll(".bar-row").forEach(function(r){var ok=!v||(r.textContent+" "+(r.dataset.search||"")).toLowerCase().indexOf(v)>-1;r.style.display=ok?"":"none";if(ok)n++});sec.querySelectorAll(".bar-list").forEach(function(list){var visible=[].some.call(list.children,function(r){return r.style.display!=="none"});list.style.display=visible?"":"none";var prev=list.previousElementSibling;if(prev&&prev.classList.contains("bar-subheading"))prev.style.display=visible?"":"none"});sec.style.display=n?"":"none";if(n)any=true})}
+  else{secs.forEach(function(s){var n=0;s.el.querySelectorAll(".card").forEach(function(c){var ok=!v||c.dataset.s.indexOf(v)>-1;c.style.display=ok?"":"none";if(ok)n++});
+    s.el.querySelectorAll(".grid").forEach(function(g){var k=[].some.call(g.children,function(c){return c.style.display!=="none"});g.style.display=k?"":"none";var h=g.previousElementSibling;if(h&&h.tagName==="H3")h.style.display=k?"":"none"});s.el.style.display=n?"":"none";s.btn.style.display=n?"":"none";if(n)any=true})}
   $("#none").style.display=any?"none":"block";onScroll()}
 /* sheet */
 var sheet=$("#sheet"),dishes={};M.dishes.forEach(function(d){dishes[d.id]=d});
@@ -296,22 +298,43 @@ menu.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)
 /* order list */
 var KEY="tami-order",order=[],ob=$("#obar"),ord=$("#ord");
 try{order=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){order=[]}
-order=order.filter(function(o){return dishes[o.id]&&dishes[o.id].variants[o.vi]&&o.q>0});
+order=order.filter(function(o){return dishes[o.id]&&dishes[o.id].variants[o.vi]&&o.q>0});sortOrder();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(order))}catch(e){}}
 function ov(o){return dishes[o.id].variants[o.vi]}
 function cnt(){return order.reduce(function(a,o){return a+o.q},0)}
 function tot(){return order.reduce(function(a,o){return a+o.q*ov(o).p},0)}
 function hasItem(id,vi){return order.some(function(o){return o.id===id&&o.vi===vi&&o.q>0})}
 function syncCardButtons(){document.querySelectorAll(".card").forEach(function(c){var d=dishes[c.dataset.id],a=c.querySelector(".add");if(!d||!a)return;var added=d.variants.length===1?hasItem(d.id,0):order.some(function(o){return o.id===d.id&&o.q>0});a.classList.toggle("ok",added);a.textContent=added?"✓":"+";a.setAttribute("aria-label",added?"Уже в списке":"Добавить в список")})}
-function bar(){var c=cnt();ob.classList.toggle("on",c>0);ob.textContent="Мой заказ · "+c+" · "+fmt(tot())+"₽";syncCardButtons()}
-function addItem(id,vi){if(hasItem(id,vi))return;order.push({id:id,vi:vi,q:1});save();bar()}
+function pluralPos(n){var a=n%10,b=n%100;return(a===1&&b!==11)?"позиция":(a>=2&&a<=4&&(b<12||b>14))?"позиции":"позиций"}
+function sortOrder(){order.sort(function(a,b){return(dishes[a.id].bar?1:0)-(dishes[b.id].bar?1:0)})}
+function bar(){var c=cnt();ob.classList.toggle("on",c>0);ob.textContent="Мой заказ · "+c+" "+pluralPos(c)+" · "+fmt(tot())+" ₽";syncCardButtons()}
+function addItem(id,vi){if(hasItem(id,vi))return;order.push({id:id,vi:vi,q:1});sortOrder();save();bar()}
 function removeItem(id,vi){order=order.filter(function(o){return !(o.id===id&&o.vi===vi)});save();bar()}
-function oname(o){var d=dishes[o.id],v=ov(o);return words(d.name)+(d.variants.length>1&&v.label?" · "+v.label:"")}
+function barFullName(d){var p={"Бабл-ти":"Бабл-ти","Лимонады":"Лимонад","Матча спешл":"Матча","Фреши":"Фреш","Кофе холодный":"Холодный кофе","Кофе и матча":"Кофе","Кофе":"Кофе","Не чайный чай":"Чай","Листовой чай":"Чай","Коктейли Б/А":"Безалкогольный коктейль","Соджу бар":"Соджу","Саке / Сетю":"Саке / сетю","Настойки":"Настойка","Пиво / Сидр":"Пиво / сидр","Коктейли":"Коктейль","Вино":"Вино"};return(p[d.barCategory]||d.barCategory||"Напиток")+" "+d.name}
+function oname(o){var d=dishes[o.id],v=ov(o);return words(d.bar?barFullName(d):d.name)+(d.variants.length>1&&v.label?" · "+v.label:"")}
 var DES=(M.categories.filter(function(c){return c.name==="Десерты"})[0]||{}).id,PEL=(M.categories.filter(function(c){return c.name==="Пельмени"})[0]||{}).id,SAU="Соусы к пельменям";
 function goSau(){var h=[].filter.call(document.querySelectorAll("h3"),function(x){return x.textContent===SAU})[0];if(h)window.scrollTo({top:h.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-8,behavior:"smooth"})}
-function thumb(o){var d=dishes[o.id],v=ov(o),im=v.img||d.img;return im?'<div class="th" style="background-image:url(images/'+im+'.webp)"></div>':'<div class="th nt"><i></i></div>'}
+function barIcon(d){var c=d.barCategory||"",p={
+"Вино":"<path d='M7 3h10l-.8 7a4.2 4.2 0 0 1-8.4 0L7 3z'/><path d='M12 14v7M8.5 21h7'/>",
+"Коктейли":"<path d='M3 4h18l-7.5 9v5h-3v-5L3 4z'/><path d='M10 21h4'/>",
+"Коктейли Б/А":"<path d='M3 4h18l-7.5 9v5h-3v-5L3 4z'/><path d='M10 21h4'/>",
+"Кофе":"<path d='M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z'/><path d='M17 10h2a2 2 0 0 1 0 4h-2M7 3v2M11 3v2M15 3v2'/>",
+"Кофе холодный":"<path d='M6 3h12l-1 18H7L6 3z'/><path d='M8 9h8M10 13l2 2 2-2'/>",
+"Кофе и матча":"<path d='M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z'/><path d='M17 10h2a2 2 0 0 1 0 4h-2'/>",
+"Листовой чай":"<path d='M12 21V8M12 13C5 13 4 8 4 5c5 0 8 2 8 8M12 11c0-5 3-8 8-8 0 5-2 8-8 8'/>",
+"Не чайный чай":"<path d='M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V8z'/><path d='M17 10h2a2 2 0 0 1 0 4h-2'/>",
+"Бабл-ти":"<path d='M6 3h12l-1 18H7L6 3z'/><circle cx='9' cy='16' r='1'/><circle cx='12' cy='18' r='1'/><circle cx='15' cy='15' r='1'/><path d='M13 3l3-2'/>",
+"Пиво / Сидр":"<path d='M5 5h12v15H5z'/><path d='M17 9h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M5 8h12'/>",
+"Соджу бар":"<path d='M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3V3z'/><path d='M8 13h8'/>",
+"Саке / Сетю":"<path d='M6 4h12v16H6z'/><path d='M6 8h12M9 4V2h6v2'/>",
+"Настойки":"<path d='M9 2h6v4l2 3v11H7V9l2-3V2z'/><path d='M7 13h10'/>",
+"Матча спешл":"<path d='M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z'/><path d='M17 11h2a2 2 0 0 1 0 4h-2M8 5c1-2 3-2 4-1'/>",
+"Лимонады":"<path d='M6 3h12l-1 18H7L6 3z'/><path d='M8 10h8M10 14h.01M14 16h.01M13 3l3-2'/>",
+"Фреши":"<path d='M12 21V9M12 12C5 12 4 7 4 4c5 0 8 2 8 8M12 10c0-5 3-8 8-8 0 5-2 8-8 8'/>"
+};return "<svg viewBox='0 0 24 24' aria-hidden='true'>"+(p[c]||p["Лимонады"])+"</svg>"}
+function thumb(o){var d=dishes[o.id],v=ov(o),im=v.img||d.img;if(im)return '<div class="th" style="background-image:url(images/'+im+'.webp)"></div>';if(d.bar)return '<div class="th nt"><i class="drink-icon">'+barIcon(d)+'</i></div>';return '<div class="th nt"><i></i></div>'}
 function goDes(){var e=document.getElementById(DES);if(e)window.scrollTo({top:e.getBoundingClientRect().top+window.scrollY-nav.offsetHeight+1,behavior:"smooth"})}
-function plainOrderName(o){var d=dishes[o.id],v=ov(o);var name=String(d.name||"").replace(/<[^>]*>/g,"").replace(/&nbsp;/gi," ").replace(/\\u00a0/g," ");return name+(d.variants.length>1&&v.label?" · "+String(v.label).replace(/<[^>]*>/g,""):"")}
+function plainOrderName(o){var d=dishes[o.id],v=ov(o);var name=String(d.bar?barFullName(d):d.name||"").replace(/<[^>]*>/g,"").replace(/&nbsp;/gi," ").replace(/\\u00a0/g," ");return name+(d.variants.length>1&&v.label?" · "+String(v.label).replace(/<[^>]*>/g,""):"")}
 function orderText(){var lines=["МОЙ СПИСОК — ТАМИ",""];order.forEach(function(o,i){lines.push((i+1)+". "+plainOrderName(o)+" — "+o.q+" шт. — "+fmt(o.q*ov(o).p)+" ₽")});lines.push("","Итого: "+fmt(tot())+" ₽");return lines.join("\n")}
 function copyText(text,done){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(function(){copyFallback(text,done)})}else copyFallback(text,done)}
 function copyFallback(text,done){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(ta);if(ok)done();else alert("Не удалось скопировать автоматически. Попробуйте скопировать список вручную.")}
@@ -371,7 +394,7 @@ var BAR=window.TAMI_BAR||{categories:[],items:[]},barRoot=$("#barMenu"),switcher
 BAR.items.forEach(function(x){
   var variants=(x.variants||[]).map(function(v){return {label:v.label||"",p:v.p==null?0:v.p}});
   if(!variants.length)variants=[{label:"",p:0}];
-  var d={id:x.id,cat:"bar-"+x.cat,name:x.name,desc:x.desc||"",note:x.en||"",variants:variants,bar:true,highlight:x.highlight};
+  var d={id:x.id,cat:"bar-"+x.cat,name:x.name,desc:x.desc||"",note:x.en||"",variants:variants,bar:true,barCategory:x.cat,barSub:x.sub||"",highlight:x.highlight};
   dishes[d.id]=d;
 });
 function renderBar(){
@@ -391,7 +414,7 @@ function renderBar(){
       if(subName){var heading=document.createElement("h3");heading.className="bar-subheading";heading.textContent=subName;sec.appendChild(heading)}
       var list=document.createElement("div");list.className="bar-list";
       items.forEach(function(x){
-        var d=dishes[x.id],row=document.createElement("div");row.className="bar-row"+(x.highlight?" highlight":"");row.dataset.barid=x.id;
+        var d=dishes[x.id],row=document.createElement("div");row.className="bar-row"+(x.highlight?" highlight":"");row.dataset.barid=x.id;row.dataset.search=[x.name,x.cat,x.sub||"",x.en||"",x.desc||""].join(" ").toLowerCase();
         var left=document.createElement("div"),name=document.createElement("div");name.className="bar-title";name.textContent=x.name;left.appendChild(name);
         if(x.en){var en=document.createElement("div");en.className="bar-en";en.textContent=x.en;left.appendChild(en)}
         if(x.desc){var desc=document.createElement("div");desc.className="bar-desc";desc.textContent=x.desc;left.appendChild(desc)}
@@ -409,7 +432,7 @@ function renderBar(){
 }
 function syncBarButtons(){barRoot.querySelectorAll(".bar-row").forEach(function(r){var d=dishes[r.dataset.barid],b=r.querySelector(".bar-plus");if(!d||!b)return;var added=order.some(function(o){return o.id===d.id});b.classList.toggle("added",added);b.textContent=added?"✓":"+"})}
 function setMenu(which){
-  barActive=which==="bar";
+  barActive=which==="bar";q.value="";nav.classList.remove("q");
   switcher.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.menu===which)});
   $("#nav").classList.toggle("bar-mode",barActive);
   $("#menu").hidden=barActive;barRoot.hidden=!barActive;$("#none").style.display="none";
