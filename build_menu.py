@@ -1,7 +1,7 @@
 
 # Сборка menu.js из Excel-таблицы меню.
 # Использование: python3 build_menu.py Tami_menu.xlsx menu.js
-import json, sys
+import json, sys, re
 from openpyxl import load_workbook
 
 src, out = sys.argv[1], sys.argv[2]
@@ -186,3 +186,81 @@ js = (
 
 open(out, "w", encoding="utf-8").write(js)
 print(len(cats), "categories", len(order), "dishes", len(st), "stories")
+
+# ---- бар: категории и позиции
+bar_categories = []
+bar_cat_names = set()
+if "Категории бара" in wb.sheetnames:
+    for i, r in enumerate(wb["Категории бара"].iter_rows(min_row=2, values_only=True), 1):
+        r = list(r) + [None] * (6 - len(r))
+        name = s(r[0])
+        if not name:
+            continue
+        subs = [x.strip() for x in (s(r[1]) or "").split(";") if x.strip()]
+        c = {
+            "name": name,
+            "subtitle": s(r[2]) or "",
+            "source": s(r[3]) or "",
+            "image": s(r[4]) or ""
+        }
+        if subs:
+            c["subs"] = subs
+        bar_categories.append(c)
+        bar_cat_names.add(name)
+
+bar_items = []
+if "Бар" in wb.sheetnames:
+    for i, r in enumerate(wb["Бар"].iter_rows(min_row=2, values_only=True), 1):
+        r = list(r) + [None] * (12 - len(r))
+        if not s(r[3]) or yes(r[11]):
+            continue
+        cat = s(r[1])
+        if cat not in bar_cat_names:
+            raise ValueError("Категория бара «%s» не найдена на листе «Категории бара» (строка %d)" % (cat, i + 1))
+        variants = []
+        vol = s(r[6])
+        price_text = s(r[7])
+        volumes = [x.strip() for x in vol.split("/")] if vol and "/" in vol else ([vol] if vol else [])
+        prices = [x.strip() for x in price_text.split("/")] if price_text and "/" in price_text else ([price_text] if price_text else [])
+        # Если единица измерения указана только в конце объёма, переносим её к каждому варианту.
+        if len(volumes) > 1:
+            unit_match = re.search(r"([^0-9,\.\s]+)$", volumes[-1])
+            unit = unit_match.group(1) if unit_match else ""
+            volumes = [x if re.search(r"[^0-9,\.\s]+$", x) else (x + " " + unit).strip() for x in volumes]
+        count = max(len(volumes), len(prices), 1)
+        for j in range(count):
+            v = {}
+            if j < len(volumes) and volumes[j]:
+                v["label"] = volumes[j]
+            if j < len(prices) and prices[j]:
+                v["p"] = num(prices[j].replace(" ", "").replace(",", "."))
+            variants.append(v)
+        item = {
+            "id": "bar-%s" % (num(r[0]) if num(r[0]) is not None else i),
+            "cat": cat,
+            "name": s(r[3]),
+            "en": s(r[4]) or "",
+            "desc": s(r[5]) or "",
+            "highlight": yes(r[9]),
+            "variants": variants,
+            "sub": s(r[2]) or ""
+        }
+        # Сохраняем дополнительную пометку из Excel, если она заполнена.
+        if s(r[8]):
+            item["note"] = s(r[8])
+        if s(r[10]):
+            item["image"] = s(r[10])
+        bar_items.append(item)
+
+bar_js = (
+    "// Данные бара. Генерируются из Excel — правьте таблицу, а не этот файл.\n"
+    "window.TAMI_BAR="
+    + json.dumps(
+        dict(categories=bar_categories, items=bar_items),
+        ensure_ascii=False,
+        separators=(",", ":")
+    )
+    + ";\n"
+)
+open("bar-data.js", "w", encoding="utf-8").write(bar_js)
+print(len(bar_categories), "bar categories", len(bar_items), "bar items")

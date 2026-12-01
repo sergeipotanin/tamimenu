@@ -75,6 +75,8 @@ jobs:
         run: |
           python3 build_menu.py menu.xlsx menu.new.js
           test "$(grep -c '"id": "dish-' menu.new.js)" -ge 1
+          test -s bar-data.js
+          test "$(grep -o '"id":"bar-' bar-data.js | wc -l)" -ge 1
           mv menu.new.js menu.js
 
       - name: Сохранить изменения и обновить сайт
@@ -84,10 +86,10 @@ jobs:
           rm -f menu.xlsx
           CHANGED=0
 
-          if ! git diff --quiet menu.js; then
+          git add menu.js bar-data.js
+          if ! git diff --cached --quiet; then
             git config user.name "menu-bot"
             git config user.email "menu-bot@users.noreply.github.com"
-            git add menu.js
             git commit -m "Обновление меню из Яндекс Диска"
             git push
             CHANGED=1

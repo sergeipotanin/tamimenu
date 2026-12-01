@@ -37,6 +37,15 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tabs button{flex:none;padding:0 16px;font-size:14px;font-weight:400;color:var(--soft);white-space:nowrap;position:relative;transition:color .2s}
 .tabs button.on{color:var(--teal);font-weight:600}
 .tabs button.on::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:2px;background:var(--teal)}
+/* Bar category tabs: horizontal swipe on touch screens */
+#nav.bar-mode{position:sticky;top:58px;z-index:29;overflow:hidden}
+#nav.bar-mode .tabs{display:flex;flex:1 1 0;width:0;min-width:0;max-width:calc(100% - 56px);overflow-x:auto;overflow-y:hidden;white-space:nowrap;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior-x:contain;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;cursor:grab;user-select:none;-webkit-user-select:none;}
+#nav.bar-mode .tabs:active{cursor:grabbing}
+#nav.bar-mode .tabs button{flex:0 0 auto;min-width:max-content;min-height:56px;padding-left:14px;padding-right:14px;scroll-snap-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#nav.bar-mode .tabs::-webkit-scrollbar{display:none}
+#nav.bar-mode .tabs{scrollbar-width:none}
+@media(max-width:700px){#nav.bar-mode .tabs{scroll-padding-inline:12px;scrollbar-width:none}#nav.bar-mode .tabs button{padding-left:16px;padding-right:16px}}
+
 .sbox{display:none;flex:1;padding:0 8px 0 14px}
 .sbox input{width:100%;border:0;background:none;font:inherit;font-size:16px;color:var(--ink);outline:0}
 .nav.q .tabs{display:none}.nav.q .sbox{display:block}
@@ -132,6 +141,31 @@ footer a{color:var(--milk)}footer p{opacity:.9}
 .info{display:flex;align-items:baseline;gap:16px;margin:18px 0;font-size:14px;color:var(--soft)}
 .info .p{font-size:28px;font-weight:700;color:var(--ink);margin-right:auto}
 .desc{font-size:15px;line-height:1.55;font-weight:400}
+
+/* Kitchen / Bar switch and bar menu preview */
+.menu-switch{position:sticky;top:0;z-index:30;display:flex;gap:6px;padding:8px 16px;background:rgba(245,240,228,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(25,101,109,.12)}
+.menu-switch button{flex:1;min-height:42px;border-radius:14px;border:1px solid rgba(25,101,109,.22);color:#19656d;font-weight:600;transition:background .22s,color .22s,transform .18s,box-shadow .22s}
+.menu-switch button:active{transform:scale(.98)}
+.menu-switch button.on{background:linear-gradient(120deg,#38a99a,#176b63);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(23,107,99,.18)}
+#nav{top:58px}#barMenu[hidden]{display:none}
+.bar-section{padding:24px 16px 8px;scroll-margin-top:118px}
+.bar-section h2{color:#17776d;margin-bottom:6px}
+.bar-subtitle{color:var(--soft);font-size:13px;line-height:1.45;margin-bottom:12px}
+.bar-banner{height:clamp(125px,38vw,190px);border-radius:18px;overflow:hidden;margin:0 0 16px;position:relative;background-size:cover;background-position:center;box-shadow:0 4px 16px rgba(23,107,99,.14)}
+.bar-banner:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 22% 30%,rgba(255,255,255,.55),transparent 30%),radial-gradient(circle at 78% 70%,rgba(255,255,255,.22),transparent 34%),linear-gradient(90deg,rgba(8,50,48,.04),rgba(8,50,48,.25))}
+.bar-banner span{position:absolute;left:18px;bottom:15px;color:#fff;font-size:17px;font-weight:700;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.bar-list{display:flex;flex-direction:column;gap:0}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto 38px;gap:10px;align-items:center;padding:13px 2px;border-bottom:1px solid rgba(57,54,55,.12);min-height:62px}
+.bar-row.highlight{background:linear-gradient(90deg,rgba(56,169,154,.12),transparent);padding-left:10px;padding-right:6px;border-radius:12px}
+.bar-title{font-size:14px;font-weight:600;line-height:1.3}.bar-en{font-size:11px;color:var(--soft);margin-top:3px}.bar-desc{font-size:12px;line-height:1.45;color:var(--soft);margin-top:5px}
+.bar-meta{font-size:12px;color:var(--soft);white-space:nowrap;margin-top:4px}.bar-price{font-size:14px;font-weight:700;white-space:nowrap;color:var(--ink)}
+.bar-plus{width:34px;height:34px;border-radius:50%;border:1.5px solid #238d80;color:#17776d;font-size:22px;display:grid;place-items:center;transition:all .22s ease;background:#f7fbf8}.bar-plus.added{background:#17776d;color:white;transform:scale(1.04)}
+.bar-unpriced{font-size:11px;color:var(--soft);white-space:nowrap}
+.or.bar-order-mark .nm,.wl.bar-order-mark span{color:#17776d!important}
+#barMenu .bar-row{scroll-margin-top:120px}
+@media(prefers-reduced-motion:no-preference){.bar-section{animation:barIn .35s ease both}@keyframes barIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+
+ .bar-subheading{font-size:16px;font-weight:600;color:#3b907c;margin:20px 0 10px;padding-left:2px}
 </style>
 </head>
 <body>
@@ -141,12 +175,14 @@ footer a{color:var(--milk)}footer p{opacity:.9}
   <button class="hint" id="hint">QR МЕНЮ<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
 </header></div>
 <section class="stories" id="stories"><div class="sr" id="sr"></div></section>
+<div class="menu-switch" id="menuSwitch" role="group" aria-label="Выбор меню"><button class="on" data-menu="kitchen">Кухня</button><button data-menu="bar">Бар</button></div>
 <nav class="nav" id="nav">
   <button class="s" id="sbtn" aria-label="Поиск"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
   <div class="tabs" id="tabs"></div>
   <div class="sbox"><input id="q" type="search" placeholder="Поиск по меню" autocomplete="off"></div>
 </nav>
 <main id="menu"></main>
+<main id="barMenu" hidden></main>
 <div class="none" id="none">Ничего не нашлось</div>
 <footer>
   <img class="koi kl" src="images/koi-red.webp" alt=""><img class="koi kr" src="images/koi-black.webp" alt="">
@@ -159,7 +195,8 @@ footer a{color:var(--milk)}footer p{opacity:.9}
 <button id="obar"></button>
 <div id="ord" role="dialog" aria-modal="true"></div>
 <div id="story" role="dialog" aria-modal="true"></div>
-<script>document.write('<script src="menu.js?v=' + Date.now() + '"><\/script>');</script>
+<script src="menu.js"></script>
+<script src="bar-data.js"></script>
 <script>
 (function(){
 var M=window.MENU;M.dishes=(M.dishes||[]).filter(function(d){return d&&d.name&&d.variants&&d.variants.length});var $=function(s){return document.querySelector(s)};
@@ -215,10 +252,11 @@ function onScroll(){
   secs.forEach(function(s){if(s.el.style.display!=="none"&&s.el.getBoundingClientRect().top<=navH+40)act=s});
   if(act!==cur){cur=act;secs.forEach(function(s){s.btn.classList.toggle("on",s===act)});
     if(act){var t=act.btn;tabs.scrollTo({left:t.offsetLeft-tabs.clientWidth/2+t.clientWidth/2,behavior:"smooth"})}}
+  if(barActive){var activeBar=-1,barSections=barRoot.querySelectorAll(".bar-section");barSections.forEach(function(sec,i){if(sec.getBoundingClientRect().top<=navH+70)activeBar=i});if(activeBar<0)activeBar=0;var barBtns=tabs.querySelectorAll("button[data-barcat]");barBtns.forEach(function(btn,i){btn.classList.toggle("on",i===activeBar)});var activeBtn=barBtns[activeBar];if(activeBtn&&activeBtn.dataset.centered!=="1"){barBtns.forEach(function(btn){delete btn.dataset.centered});activeBtn.dataset.centered="1";tabs.scrollTo({left:activeBtn.offsetLeft-tabs.clientWidth/2+activeBtn.clientWidth/2,behavior:"smooth"})}}
   tick=false}
 window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});window.addEventListener("load",function(){cal();onScroll()});window.addEventListener("resize",function(){cal();onScroll()});onScroll();
-tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
-  var el=document.getElementById(b.dataset.id);window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-nav.offsetHeight+1,behavior:"smooth"})});
+tabs.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!b.dataset.id)return;
+  var el=document.getElementById(b.dataset.id);if(!el)return;window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-nav.offsetHeight+1,behavior:"smooth"})});
 $("#hint").addEventListener("click",function(){var sx=document.getElementById("stories");window.scrollTo({top:sx?sx.offsetTop-6:menu.offsetTop-nav.offsetHeight,behavior:"smooth"})});
 /* search */
 var q=$("#q");
@@ -280,10 +318,10 @@ function copyFallback(text,done){var ta=document.createElement("textarea");ta.va
 function setShareStatus(message){var s=ord.querySelector(".wstatus");if(s)s.textContent=message}
 function rord(){var h;
   if(!order.length)h='<div class="oi"><div class="oh"><h2>Мой заказ</h2><button data-a="x" aria-label="Закрыть">✕</button></div><div class="emp">Список пуст. Нажмите «+» у блюда, чтобы добавить его.</div></div>';
-  else if(ord.classList.contains("wm"))h='<div class="oi"><button class="wb" data-a="back">← Назад</button>'+order.map(function(o,i){return'<div class="wl"><i>'+(i+1)+".</i><span>"+oname(o)+"</span><em>× "+o.q+"</em></div>"}).join("")+'<div class="wt"><span>Итого</span><b>'+fmt(tot())+"₽</b></div>"+'<div class="wact"><button data-a="copy" aria-label="Скопировать список" title="Скопировать список"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg></button><button data-a="share" aria-label="Поделиться списком" title="Поделиться списком"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button></div><div class="wstatus" aria-live="polite"></div></div>';
+  else if(ord.classList.contains("wm"))h='<div class="oi"><button class="wb" data-a="back">← Назад</button>'+order.map(function(o,i){return'<div class="wl'+(dishes[o.id].bar?' bar-order-mark':'')+'"><i>'+(i+1)+".</i><span>"+oname(o)+"</span><em>× "+o.q+"</em></div>"}).join("")+'<div class="wt"><span>Итого</span><b>'+fmt(tot())+"₽</b></div>"+'<div class="wact"><button data-a="copy" aria-label="Скопировать список" title="Скопировать список"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></svg></button><button data-a="share" aria-label="Поделиться списком" title="Поделиться списком"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg></button></div><div class="wstatus" aria-live="polite"></div></div>';
   else{var hasD=order.some(function(o){return dishes[o.id].cat===DES}),hasP=order.some(function(o){var d=dishes[o.id];return d.cat===PEL&&d.sub!==SAU}),hasS=order.some(function(o){return dishes[o.id].sub===SAU});
     h='<div class="oi"><div class="oh"><h2>Мой заказ</h2><button data-a="x" aria-label="Закрыть">✕</button></div><div class="warn"><b>!</b>Это список ваших блюд, он хранится только в вашем телефоне и никуда не отправляется: продиктуйте или покажите его официанту. Сумма в списке без учёта скидок и акций.</div>'+
-    order.map(function(o,i){var v=ov(o);return'<div class="or">'+thumb(o)+'<div class="nm">'+oname(o)+'</div><div class="rw"><div class="qty"><button data-a="-" data-i="'+i+'" aria-label="Меньше">−</button><b>'+o.q+'</b><button data-a="+" data-i="'+i+'" aria-label="Больше">+</button></div><span class="lp">'+fmt(o.q*v.p)+"₽</span></div></div>"}).join("")+
+    order.map(function(o,i){var v=ov(o);return'<div class="or'+(dishes[o.id].bar?' bar-order-mark':'')+'">'+thumb(o)+'<div class="nm">'+oname(o)+'</div><div class="rw"><div class="qty"><button data-a="-" data-i="'+i+'" aria-label="Меньше">−</button><b>'+o.q+'</b><button data-a="+" data-i="'+i+'" aria-label="Больше">+</button></div><span class="lp">'+fmt(o.q*v.p)+"₽</span></div></div>"}).join("")+
     (PEL&&hasP&&!hasS?'<button class="ups" data-a="sau">Добавьте соус к пельменям →</button>':"")+(DES&&!hasD?'<button class="ups" data-a="ups">Попробуйте наши десерты →</button>':"")+
     '<div class="ot"><span>Итого</span><b>'+fmt(tot())+'₽</b></div><button class="big" data-a="show">Показать официанту</button><button class="lnk" data-a="clr">Очистить список</button></div>'}
   ord.innerHTML=h}
@@ -327,6 +365,91 @@ sheet.addEventListener("touchstart",function(e){y0=sheet.scrollTop<=0?e.touches[
 sheet.addEventListener("touchmove",function(e){if(y0===null)return;dy=e.touches[0].clientY-y0;if(Math.abs(e.touches[0].clientX-x0)>Math.abs(dy)+6)hz=true;if(hz)return;
   if(dy>0&&sheet.scrollTop<=0){e.preventDefault();sheet.style.transform="translateY("+dy+"px)"}else{sheet.style.transform=""}},{passive:false});
 sheet.addEventListener("touchend",function(){if(y0!==null&&dy>110)close();sheet.style.transform="";y0=null;dy=0});
+
+/* Bar menu preview: uses the same order store and dish detail/order system. */
+var BAR=window.TAMI_BAR||{categories:[],items:[]},barRoot=$("#barMenu"),switcher=$("#menuSwitch"),barActive=false;
+BAR.items.forEach(function(x){
+  var variants=(x.variants||[]).map(function(v){return {label:v.label||"",p:v.p==null?0:v.p}});
+  if(!variants.length)variants=[{label:"",p:0}];
+  var d={id:x.id,cat:"bar-"+x.cat,name:x.name,desc:x.desc||"",note:x.en||"",variants:variants,bar:true,highlight:x.highlight};
+  dishes[d.id]=d;
+});
+function renderBar(){
+  barRoot.innerHTML="";
+  BAR.categories.forEach(function(c,i){
+    var sec=document.createElement("section");sec.className="bar-section";sec.id="bar-cat-"+i;
+    var title=document.createElement("h2");title.textContent=c.name;sec.appendChild(title);
+    if(c.subtitle){var sub=document.createElement("p");sub.className="bar-subtitle";sub.textContent=c.subtitle;sec.appendChild(sub)}
+    var banner=document.createElement("div");banner.className="bar-banner";
+    var photo=c.image||"bar-bubble-milk";
+    banner.style.backgroundImage='linear-gradient(90deg,rgba(8,50,48,.02),rgba(8,50,48,.22)),url("images/'+photo+'.webp")';
+    var label=document.createElement("span");label.textContent=c.name;banner.appendChild(label);sec.appendChild(banner);
+    var groups=(c.subs&&c.subs.length)?c.subs:[""];
+    groups.forEach(function(subName){
+      var items=BAR.items.filter(function(x){return x.cat===c.name&&(x.sub||"")===subName});
+      if(!items.length)return;
+      if(subName){var heading=document.createElement("h3");heading.className="bar-subheading";heading.textContent=subName;sec.appendChild(heading)}
+      var list=document.createElement("div");list.className="bar-list";
+      items.forEach(function(x){
+        var d=dishes[x.id],row=document.createElement("div");row.className="bar-row"+(x.highlight?" highlight":"");row.dataset.barid=x.id;
+        var left=document.createElement("div"),name=document.createElement("div");name.className="bar-title";name.textContent=x.name;left.appendChild(name);
+        if(x.en){var en=document.createElement("div");en.className="bar-en";en.textContent=x.en;left.appendChild(en)}
+        if(x.desc){var desc=document.createElement("div");desc.className="bar-desc";desc.textContent=x.desc;left.appendChild(desc)}
+        var meta=document.createElement("div");meta.className="bar-meta";meta.textContent=(d.variants.length>1?d.variants.map(function(v){return v.label}).join(" / "):d.variants[0].label)||"";left.appendChild(meta);
+        row.appendChild(left);
+        var price=document.createElement("div");price.className=d.variants[0].p?"bar-price":"bar-unpriced";price.textContent=d.variants.length>1?d.variants.map(function(v){return fmt(v.p)+" ₽"}).join(" / "):(d.variants[0].p?fmt(d.variants[0].p)+" ₽":"цена уточняется");row.appendChild(price);
+        var add=document.createElement("button");add.className="bar-plus";add.type="button";add.textContent="+";add.setAttribute("aria-label","Добавить "+x.name);
+        if(!d.variants[0].p){add.disabled=true;add.style.opacity=".35";add.title="Нужно указать цену в таблице"}else{add.addEventListener("click",function(){var vi=0;if(hasItem(d.id,vi))removeItem(d.id,vi);else addItem(d.id,vi);syncBarButtons()})}
+        row.appendChild(add);list.appendChild(row);
+      });
+      sec.appendChild(list);
+    });
+    barRoot.appendChild(sec);
+  });
+}
+function syncBarButtons(){barRoot.querySelectorAll(".bar-row").forEach(function(r){var d=dishes[r.dataset.barid],b=r.querySelector(".bar-plus");if(!d||!b)return;var added=order.some(function(o){return o.id===d.id});b.classList.toggle("added",added);b.textContent=added?"✓":"+"})}
+function setMenu(which){
+  barActive=which==="bar";
+  switcher.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b.dataset.menu===which)});
+  $("#nav").classList.toggle("bar-mode",barActive);
+  $("#menu").hidden=barActive;barRoot.hidden=!barActive;$("#none").style.display="none";
+  if(barActive){
+    tabs.innerHTML="";
+    BAR.categories.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.textContent=c.name;b.dataset.barcat=i;tabs.appendChild(b)});
+    tabs.scrollLeft=0;
+  }else{
+    tabs.innerHTML="";secs.forEach(function(s){tabs.appendChild(s.btn)});
+  }
+  onScroll();syncBarButtons();
+}
+switcher.addEventListener("click",function(e){var b=e.target.closest("button[data-menu]");if(b)setMenu(b.dataset.menu)});
+renderBar();setMenu("kitchen");
+// Bar category tabs: click navigates to section; swipe/drag only scrolls the strip.
+(function(){
+  var down=false,startX=0,startLeft=0,dragged=false,suppressClick=false;
+  tabs.addEventListener("click",function(e){
+    if(!barActive)return;
+    var b=e.target.closest("button[data-barcat]");if(!b)return;
+    if(suppressClick){e.preventDefault();e.stopImmediatePropagation();suppressClick=false;return;}
+    var el=document.getElementById("bar-cat-"+b.dataset.barcat);if(!el)return;
+    tabs.querySelectorAll("button[data-barcat]").forEach(function(x){x.classList.toggle("on",x===b)});
+    var top=el.getBoundingClientRect().top+window.scrollY-nav.offsetHeight-12;
+    window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+    tabs.scrollTo({left:b.offsetLeft-tabs.clientWidth/2+b.clientWidth/2,behavior:"smooth"});
+  },true);
+  tabs.addEventListener("pointerdown",function(e){
+    if(!barActive||e.pointerType!=="mouse"||e.button!==0)return;
+    down=true;dragged=false;startX=e.clientX;startLeft=tabs.scrollLeft;
+  });
+  tabs.addEventListener("pointermove",function(e){
+    if(!down)return;var dx=e.clientX-startX;
+    if(Math.abs(dx)>6)dragged=true;
+    if(dragged)tabs.scrollLeft=startLeft-dx;
+  });
+  function stop(){if(down&&dragged)suppressClick=true;down=false;}
+  tabs.addEventListener("pointerup",stop);tabs.addEventListener("pointercancel",stop);
+})();
+
 })();
 </script>
 </body>
