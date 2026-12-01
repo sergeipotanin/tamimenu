@@ -337,7 +337,6 @@ window.MENU={
     {
      "p": 580,
      "w": 240,
-     "kcal": 574,
      "prot": 23,
      "fat": 38,
      "carb": 35
@@ -385,7 +384,6 @@ window.MENU={
     {
      "p": 720,
      "w": 670,
-     "kcal": 520,
      "prot": 28,
      "fat": 24,
      "carb": 48
@@ -401,7 +399,6 @@ window.MENU={
     {
      "p": 720,
      "w": 570,
-     "kcal": 700,
      "prot": 44,
      "fat": 40,
      "carb": 41
@@ -420,7 +417,6 @@ window.MENU={
     {
      "p": 640,
      "w": 570,
-     "kcal": 369,
      "prot": 16,
      "fat": 21,
      "carb": 29
@@ -436,7 +432,6 @@ window.MENU={
     {
      "p": 720,
      "w": 550,
-     "kcal": 532,
      "prot": 26,
      "fat": 32,
      "carb": 35
@@ -452,7 +447,6 @@ window.MENU={
     {
      "p": 630,
      "w": 330,
-     "kcal": 462,
      "prot": 12,
      "fat": 26,
      "carb": 45
@@ -468,7 +462,6 @@ window.MENU={
     {
      "p": 690,
      "w": 350,
-     "kcal": 452,
      "prot": 12,
      "fat": 24,
      "carb": 47
@@ -484,7 +477,6 @@ window.MENU={
     {
      "p": 530,
      "w": 350,
-     "kcal": 361,
      "prot": 18,
      "fat": 17,
      "carb": 34
@@ -500,7 +492,6 @@ window.MENU={
     {
      "p": 690,
      "w": 360,
-     "kcal": 437,
      "prot": 16,
      "fat": 21,
      "carb": 46
@@ -516,7 +507,6 @@ window.MENU={
     {
      "p": 590,
      "w": 330,
-     "kcal": 400,
      "prot": 17,
      "fat": 20,
      "carb": 38
@@ -532,7 +522,6 @@ window.MENU={
     {
      "p": 740,
      "w": 350,
-     "kcal": 413,
      "prot": 15,
      "fat": 25,
      "carb": 32
@@ -548,7 +537,6 @@ window.MENU={
     {
      "p": 720,
      "w": 280,
-     "kcal": 530,
      "prot": 18,
      "fat": 42,
      "carb": 20
@@ -564,7 +552,6 @@ window.MENU={
     {
      "p": 770,
      "w": 330,
-     "kcal": 355,
      "prot": 17,
      "fat": 23,
      "carb": 20
@@ -580,7 +567,6 @@ window.MENU={
     {
      "p": 680,
      "w": 350,
-     "kcal": 622,
      "prot": 13,
      "fat": 46,
      "carb": 39
@@ -599,7 +585,6 @@ window.MENU={
     {
      "p": 520,
      "w": 380,
-     "kcal": 615,
      "prot": 27,
      "fat": 35,
      "carb": 48
@@ -615,7 +600,6 @@ window.MENU={
     {
      "p": 560,
      "w": 280,
-     "kcal": 684,
      "prot": 17,
      "fat": 40,
      "carb": 64
@@ -635,7 +619,6 @@ window.MENU={
     {
      "p": 520,
      "w": 280,
-     "kcal": 945,
      "prot": 12,
      "fat": 33,
      "carb": 150
@@ -655,7 +638,6 @@ window.MENU={
     {
      "p": 460,
      "w": 250,
-     "kcal": 476,
      "prot": 7,
      "fat": 16,
      "carb": 76
@@ -672,7 +654,6 @@ window.MENU={
     {
      "p": 390,
      "w": 150,
-     "kcal": 537,
      "prot": 6,
      "fat": 37,
      "carb": 45
@@ -698,7 +679,6 @@ window.MENU={
      "p": 420,
      "label": "Шоколадный",
      "w": 150,
-     "kcal": 402,
      "prot": 6,
      "fat": 26,
      "carb": 36
@@ -714,7 +694,6 @@ window.MENU={
     {
      "p": 370,
      "w": 150,
-     "kcal": 261,
      "prot": 6,
      "fat": 9,
      "carb": 39
@@ -730,7 +709,6 @@ window.MENU={
     {
      "p": 290,
      "w": 70,
-     "kcal": 194,
      "prot": 3,
      "fat": 10,
      "carb": 23
