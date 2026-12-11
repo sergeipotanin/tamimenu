@@ -122,6 +122,8 @@ footer{position:relative;overflow:hidden}footer p,footer .logo{position:relative
 .ups{display:block;width:100%;text-align:left;padding:14px 0;color:var(--mid);font-weight:600;font-size:14px;border-bottom:1px solid rgba(57,54,55,.12)}
 .rec{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(90,191,134,.14);color:var(--teal);font-size:14px;font-weight:500}.rec svg{flex:none;width:22px;height:22px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .slk{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;padding:14px 26px;border-radius:30px;background:var(--milk);color:var(--teal);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#resume{position:fixed;inset:0;z-index:80;background:rgba(20,30,30,.55);display:grid;place-items:center;padding:20px}
+#resume .rb{background:var(--milk);border-radius:20px;padding:22px 20px;max-width:360px;width:100%;text-align:center}#resume .rb b{font-size:17px;display:block;margin-bottom:8px}#resume .rb p{font-size:14px;color:var(--soft);margin-bottom:16px;line-height:1.4}
 /* footer */
 footer{margin-top:44px;padding:36px 24px calc(36px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#3b907c,#19656d);color:var(--milk);border-radius:28px 28px 0 0;text-align:center;font-size:13px;line-height:1.7}
 footer .logo{width:44%;aspect-ratio:2454/755;margin:0 auto 18px;-webkit-mask-image:url(images/logo.png);mask-image:url(images/logo.png)}
@@ -296,10 +298,11 @@ menu.addEventListener("click",function(e){var c=e.target.closest(".card");if(!c)
   if(a){var d=dishes[c.dataset.id];if(d.variants.length>1)location.hash=d.id;else if(hasItem(d.id,0))removeItem(d.id,0);else addItem(d.id,0);return}
   location.hash=c.dataset.id});
 /* order list */
-var KEY="tami-order",order=[],ob=$("#obar"),ord=$("#ord");
-try{order=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){order=[]}
+var KEY="tami-order",TTL=8*3600*1000,order=[],stamp=0,ob=$("#obar"),ord=$("#ord");
+try{var st0=JSON.parse(localStorage.getItem(KEY)||"null");if(st0&&!Array.isArray(st0)&&st0.items){order=st0.items;stamp=st0.t||0}}catch(e){order=[]}
 order=order.filter(function(o){return dishes[o.id]&&dishes[o.id].variants[o.vi]&&o.q>0});sortOrder();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(order))}catch(e){}}
+if(order.length&&(!stamp||Date.now()-stamp>TTL)){order=[];try{localStorage.removeItem(KEY)}catch(e){}}
+function save(){stamp=Date.now();try{localStorage.setItem(KEY,JSON.stringify({t:stamp,items:order}))}catch(e){}}
 function ov(o){return dishes[o.id].variants[o.vi]}
 function cnt(){return order.reduce(function(a,o){return a+o.q},0)}
 function tot(){return order.reduce(function(a,o){return a+o.q*ov(o).p},0)}
@@ -342,6 +345,11 @@ ob.addEventListener("click",function(){location.hash="order"});
 function openO(){ord.classList.remove("wm");rord();ord.classList.add("open");ord.scrollTop=0;document.body.classList.add("lock")}
 function closeO(){ord.classList.remove("open","wm");if(!sheet.classList.contains("open"))document.body.classList.remove("lock");if(location.hash==="#order")history.replaceState(null,"",location.pathname+location.search)}
 bar();
+function pl(n){var a=n%10,b=n%100;return b>10&&b<15?"позиций":a===1?"позиция":a>1&&a<5?"позиции":"позиций"}
+function askResume(){var m=document.createElement("div");m.id="resume";m.innerHTML='<div class="rb"><b>С прошлого визита остался список</b><p>'+cnt()+" "+pl(cnt())+" на "+fmt(tot())+"₽. Продолжить или начать заново?</p>"+'<button class="big" data-r="keep">Продолжить</button><button class="lnk" data-r="new">Начать заново</button></div>';document.body.appendChild(m);
+  m.addEventListener("click",function(e){var b=e.target.closest("[data-r]");if(!b)return;if(b.dataset.r==="new"){order=[];save();bar()}try{sessionStorage.setItem("tami-sess","1")}catch(x){}m.remove()})}
+var asked=false;try{asked=sessionStorage.getItem("tami-sess")==="1"}catch(e){}
+if(order.length&&!asked)askResume();else{try{sessionStorage.setItem("tami-sess","1")}catch(e){}}
 /* stories */
 var STO=M.stories||[],sr=$("#sr"),sv=$("#story"),SEEN=[],si=0,pi=0,el=0,paused=false,last=0,raf=0,DUR=5000;
 try{SEEN=JSON.parse(localStorage.getItem("tami-seen")||"[]")}catch(e){}
