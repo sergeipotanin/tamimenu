@@ -65,25 +65,7 @@ window.MENU={
      "carb": 10
     }
    ],
-   "rec": {
-    "t": "К этому блюду рекомендуем вино",
-    "i": "wine"
-   }
-  },
-  {
-   "id": "dish-2",
-   "cat": "c1",
-   "name": "Камамбер с соусом юдзу-мед",
-   "variants": [
-    {
-     "p": 670,
-     "w": 200,
-     "kcal": 495,
-     "prot": 17,
-     "fat": 31,
-     "carb": 37
-    }
-   ],
+   "img": "tartarcow",
    "rec": {
     "t": "К этому блюду рекомендуем вино",
     "i": "wine"
@@ -126,6 +108,7 @@ window.MENU={
      "carb": 97
     }
    ],
+   "img": "tartarchips",
    "rec": {
     "t": "К этому блюду рекомендуем вино",
     "i": "wine"
@@ -146,25 +129,6 @@ window.MENU={
     }
    ],
    "img": "takosushi",
-   "rec": {
-    "t": "К этому блюду рекомендуем вино",
-    "i": "wine"
-   }
-  },
-  {
-   "id": "dish-6",
-   "cat": "c1",
-   "name": "Севиче из лосося с манго и апельсином",
-   "variants": [
-    {
-     "p": 690,
-     "w": 170,
-     "kcal": 275,
-     "prot": 18,
-     "fat": 15,
-     "carb": 17
-    }
-   ],
    "rec": {
     "t": "К этому блюду рекомендуем вино",
     "i": "wine"
@@ -226,6 +190,7 @@ window.MENU={
      "carb": 17
     }
    ],
+   "img": "handrollset",
    "rec": {
     "t": "К этому блюду рекомендуем вино",
     "i": "wine"
@@ -469,7 +434,8 @@ window.MENU={
      "fat": 12,
      "carb": 25
     }
-   ]
+   ],
+   "img": "saladhalumi"
   },
   {
    "id": "dish-20",
@@ -517,6 +483,7 @@ window.MENU={
      "carb": 34
     }
    ],
+   "img": "tomymramen",
    "badges": [
     "hit"
    ]
@@ -664,7 +631,8 @@ window.MENU={
      "fat": 21,
      "carb": 48
     }
-   ]
+   ],
+   "img": "bowlshrimpchili"
   },
   {
    "id": "dish-33",
@@ -695,7 +663,8 @@ window.MENU={
      "fat": 27,
      "carb": 32
     }
-   ]
+   ],
+   "img": "woktomyam"
   },
   {
    "id": "dish-35",
@@ -710,7 +679,8 @@ window.MENU={
      "fat": 54,
      "carb": 37
     }
-   ]
+   ],
+   "img": "sobacow"
   },
   {
    "id": "dish-36",
@@ -757,7 +727,8 @@ window.MENU={
      "fat": 12,
      "carb": 52
     }
-   ]
+   ],
+   "img": "udonseafood"
   },
   {
    "id": "dish-39",
@@ -773,6 +744,7 @@ window.MENU={
      "carb": 30
     }
    ],
+   "img": "padtaichika",
    "badges": [
     "hit"
    ]
@@ -790,7 +762,8 @@ window.MENU={
      "fat": 21,
      "carb": 45
     }
-   ]
+   ],
+   "img": "wokgrecha"
   },
   {
    "id": "dish-41",
@@ -805,7 +778,8 @@ window.MENU={
      "fat": 26,
      "carb": 46
     }
-   ]
+   ],
+   "img": "eggnoodle"
   },
   {
    "id": "dish-42",
@@ -852,7 +826,8 @@ window.MENU={
      "fat": 76,
      "carb": 32
     }
-   ]
+   ],
+   "img": "tokpokkicow"
   },
   {
    "id": "dish-44",
@@ -867,7 +842,8 @@ window.MENU={
      "fat": 48,
      "carb": 20
     }
-   ]
+   ],
+   "img": "tokpokkicarbonara"
   },
   {
    "id": "dish-45",
@@ -882,7 +858,8 @@ window.MENU={
      "fat": 49,
      "carb": 38
     }
-   ]
+   ],
+   "img": "ricechiken"
   },
   {
    "id": "dish-46",
@@ -953,7 +930,8 @@ window.MENU={
      "carb": 69
     }
    ],
-   "sub": "Сытные"
+   "sub": "Сытные",
+   "img": "bubblesshrimppine"
   },
   {
    "id": "dish-51",
@@ -969,7 +947,8 @@ window.MENU={
      "carb": 65
     }
    ],
-   "sub": "Сытные"
+   "sub": "Сытные",
+   "img": "bubbleschiken"
   },
   {
    "id": "dish-52",
@@ -985,7 +964,8 @@ window.MENU={
      "carb": 72
     }
    ],
-   "sub": "Сладкие"
+   "sub": "Сладкие",
+   "img": "bubblesmango"
   },
   {
    "id": "dish-53",
@@ -1001,7 +981,8 @@ window.MENU={
      "carb": 106
     }
    ],
-   "sub": "Сладкие"
+   "sub": "Сладкие",
+   "img": "bubblesbanana"
   },
   {
    "id": "dish-54",
